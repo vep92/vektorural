@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ВекторУрал — Металлопрокат, стройматериалы, гранит и плитка{% endblock %}
+
+{% block content %}
+<!-- Hero секция -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content text-center">
+            <h1 class="hero-title">ВекторУрал</h1>
+            <p class="hero-subtitle">Металлопрокат • Строительные материалы • Гранит и плитка</p>
+            <p class="hero-desc">Качественные материалы для строительства и производства в Екатеринбурге и по всей России</p>
+        </div>
+    </div>
+</section>
+
+<!-- Три главные категории -->
+<section class="categories-section">
+    <div class="container">
+        <div class="row g-4">
+            {% for category in object_list %}
+            <div class="col-md-4">
+                <a href="{% url 'catalog:category' category.slug %}" class="category-card-link">
+                    <div class="category-card" style="background-image: url('{% static 'images/bg-'%}{% if 'металл' in category.name|lower %}metal{% elif 'гранит' in category.name|lower or 'плит' in category.name|lower %}granit{% else %}stroy{% endif %}.svg');">
+                        <div class="category-card-overlay">
+                            <div class="category-card-content">
+                                <span class="category-icon">
+                                    {% if 'металл' in category.name|lower %}⚙️
+                                    {% elif 'гранит' in category.name|lower or 'плит' in category.name|lower %}🪨
+                                    {% else %}🏗️
+                                    {% endif %}
+                                </span>
+                                <h3 class="category-card-title">{{ category.name }}</h3>
+                                <p class="category-card-desc">{{ category.description|truncatewords:15 }}</p>
+                                <span class="category-card-btn">Перейти →</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Популярные товары -->
+{% if popular_products %}
+<section class="popular-section">
+    <div class="container">
+        <h2 class="section-title">Популярные товары</h2>
+        <div class="row g-3">
+            {% for product in popular_products %}
+            <div class="col-6 col-md-3">
+                <div class="product-card">
+                    <a href="{% url 'catalog:product' product.slug %}">
+                        <div class="product-card-img">
+                            {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            {% else %}
+                            <div class="product-placeholder">{{ product.name|first }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="product-card-body">
+                            <h6 class="product-card-title">{{ product.name }}</h6>
+                            <div class="product-card-meta">
+                                <span class="product-card-category">{{ product.category.name }}</span>
+                                {% if product.price %}
+                                <span class="product-card-price">{{ product.price|floatformat:0 }} ₽/{{ product.unit }}</span>
+                                {% else %}
+                                <span class="product-card-price text-muted">Цена по запросу</span>
+                                {% endif %}
+                            </div>
+                            <button class="btn btn-accent btn-sm w-100 mt-2 add-to-cart" data-product-id="{{ product.id }}">
+                                В корзину
+                            </button>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Почему мы -->
+<section class="features-section">
+    <div class="container">
+        <h2 class="section-title">Почему выбирают нас</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="feature-card">
+                    <div class="feature-icon">🏭</div>
+                    <h5>Напрямую от производителей</h5>
+                    <p class="text-muted small">Работаем без посредников, гарантируем лучшие цены</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-card">
+                    <div class="feature-icon">📏</div>
+                    <h5>Любые объёмы</h5>
+                    <p class="text-muted small">От мелкого опта до крупных партий</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h5>Доставка по РФ</h5>
+                    <p class="text-muted small">Самовывоз и доставка по Екатеринбургу и всей России</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h5>Контроль качества</h5>
+                    <p class="text-muted small">Сертифицированная продукция, гарантия качества</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.querySelectorAll('.add-to-cart').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const productId = this.dataset.productId;
+        fetch('/cart/add/' + productId + '/', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}',
+            },
+            body: 'quantity=1'
+        })
+        .then(r => r.json())
+        .then(data => {
+            document.getElementById('cart-count').textContent = data.count;
+            this.textContent = '✓ Добавлено';
+            setTimeout(() => this.textContent = 'В корзину', 1500);
+        });
+    });
+});
+</script>
+{% endblock %}

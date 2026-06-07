@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ВекторУрал — Металлопрокат, стройматериалы, гранит{% endblock %}</title>
+    <meta name="description" content="{% block meta_desc %}ВекторУрал — продажа металлопроката, строительных материалов, гранита и плитки. Высокое качество, доставка по России.{% endblock %}">
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+       (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+       m[i].l=1*new Date();
+       for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+       k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+       (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+       ym(YOUR_METRIKA_ID, "init", {
+            clickmap:true,
+            trackLinks:true,
+            accurateTrackBounce:true,
+            webvisor:true
+       });
+    </script>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- Шапка -->
+    <nav class="navbar navbar-expand-lg navbar-dark header-nav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'catalog:index' %}">
+                <img src="{% static 'images/logo.svg' %}" alt="ВекторУрал" height="40" style="height:35px; width:auto;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'catalog:index' %}">Главная</a></li>
+                    {% for cat in main_categories %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="{% url 'catalog:category' cat.slug %}" role="button" data-bs-toggle="dropdown">
+                            {{ cat.name }}
+                        </a>
+                        {% if cat.children.all %}
+                        <ul class="dropdown-menu">
+                            {% for child in cat.children.all %}
+                            <li><a class="dropdown-item" href="{% url 'catalog:category' child.slug %}">{{ child.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'pages:about' %}">О нас</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'pages:contacts' %}">Контакты</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Поиск -->
+                    <form class="d-none d-md-flex search-form" action="{% url 'catalog:search' %}" method="get">
+                        <input class="form-control form-control-sm" type="search" name="q" placeholder="Поиск товаров..." aria-label="Поиск">
+                        <button class="btn btn-sm btn-outline-light ms-1" type="submit">🔍</button>
+                    </form>
+                    <!-- Корзина -->
+                    <a href="{% url 'cart:detail' %}" class="cart-link">
+                        🛒 <span class="cart-badge" id="cart-count">{{ cart_count|default:0 }}</span>
+                    </a>
+                    <!-- Аккаунт -->
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'account_logout' %}" class="nav-link text-white">Выйти</a>
+                    {% else %}
+                    <a href="{% url 'account_login' %}" class="nav-link text-white">Войти</a>
+                    <a href="{% url 'users:register_company' %}" class="btn btn-accent btn-sm">B2B</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Контент -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><img src="{% static 'images/logo.svg' %}" alt="ВекторУрал" height="30" style="height:25px;"></h5>
+                    <p class="text-muted small">Металлопрокат, строительные материалы, гранит и плитка.<br>Высокое качество для ваших проектов.</p>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h6>Категории</h6>
+                    <ul class="list-unstyled small">
+                        {% for cat in main_categories %}
+                        <li><a href="{% url 'catalog:category' cat.slug %}" class="footer-link">{{ cat.name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6>Информация</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="{% url 'pages:about' %}" class="footer-link">О нас</a></li>
+                        <li><a href="{% url 'pages:delivery' %}" class="footer-link">Доставка и оплата</a></li>
+                        <li><a href="{% url 'pages:contacts' %}" class="footer-link">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6>Контакты</h6>
+                    <ul class="list-unstyled small">
+                        <li>📞 +7 (000) 000-00-00</li>
+                        <li>✉️ info@векторурал.рф</li>
+                        <li>📍 г. Екатеринбург</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center text-muted small">
+                © 2025 ВекторУрал. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

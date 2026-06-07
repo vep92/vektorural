@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ category.name }} — ВекторУрал{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'catalog:index' %}">Главная</a></li>
+                <li class="breadcrumb-item active">{{ category.name }}</li>
+            </ol>
+        </nav>
+        <h1>{{ category.name }}</h1>
+        {% if category.description %}
+        <p class="text-muted">{{ category.description }}</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row">
+        <!-- Фильтры (боковая панель) -->
+        <aside class="col-md-3 mb-4">
+            <div class="filter-sidebar">
+                <h6 class="fw-bold mb-3">Подкатегории</h6>
+                <ul class="list-unstyled">
+                    {% for sub in subcategories %}
+                    <li class="mb-2">
+                        <a href="{% url 'catalog:category' sub.slug %}" class="filter-link">{{ sub.name }}</a>
+                    </li>
+                    {% empty %}
+                    <li class="text-muted small">Нет подкатегорий</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Товары -->
+        <div class="col-md-9">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-muted">Найдено: {{ page_obj.paginator.count }} товаров</span>
+            </div>
+
+            <div class="row g-3">
+                {% for product in object_list %}
+                <div class="col-6 col-lg-4">
+                    <div class="product-card">
+                        <a href="{% url 'catalog:product' product.slug %}">
+                            <div class="product-card-img">
+                                {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                                {% else %}
+                                <div class="product-placeholder">{{ product.name|first }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="product-card-body">
+                                <h6 class="product-card-title">{{ product.name }}</h6>
+                                <div class="product-card-meta">
+                                    {% if product.price %}
+                                    <span class="product-card-price">{{ product.price|floatformat:0 }} ₽/{{ product.unit }}</span>
+                                    {% else %}
+                                    <span class="product-card-price text-muted">Цена по запросу</span>
+                                    {% endif %}
+                                </div>
+                                <button class="btn btn-accent btn-sm w-100 mt-2 add-to-cart" data-product-id="{{ product.id }}">
+                                    В корзину
+                                </button>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center py-5">
+                    <h5 class="text-muted">Товары не найдены</h5>
+                    <p>В данной категории пока нет товаров. Скоро появятся!</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Пагинация -->
+            {% if page_obj.paginator.num_pages > 1 %}
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">‹</a></li>
+                    {% endif %}
+                    {% for num in page_obj.paginator.page_range %}
+                    <li class="page-item {% if num == page_obj.number %}active{% endif %}">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                    {% endfor %}
+                    {% if page_obj.has_next %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">›</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.querySelectorAll('.add-to-cart').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const productId = this.dataset.productId;
+        fetch('/cart/add/' + productId + '/', {
+            method: 'POST',
+            headers: { 'X-CSRFToken': '{{ csrf_token }}' },
+            body: 'quantity=1'
+        })
+        .then(r => r.json())
+        .then(data => {
+            document.getElementById('cart-count').textContent = data.count;
+            this.textContent = '✓ Добавлено';
+            setTimeout(() => this.textContent = 'В корзину', 1500);
+        });
+    });
+});
+</script>
+{% endblock %}

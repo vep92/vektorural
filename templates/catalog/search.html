@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Поиск: {{ query }} — ВекторУрал{% endblock %}
+
+{% block content %}
+<section class="container py-4">
+    <div class="search-header">
+        <h1>Поиск товаров</h1>
+        <form class="row g-3 mb-4" action="{% url 'catalog:search' %}" method="get">
+            <div class="col-md-8 col-lg-6">
+                <div class="input-group input-group-lg">
+                    <input class="form-control search-input" type="search" name="q" value="{{ query }}" placeholder="Введите название товара...">
+                    <button class="btn btn-accent" type="submit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        &nbsp;Найти
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    {% if query %}
+    <div class="search-results-info mb-3">
+        <p class="text-muted">
+            Результаты поиска по запросу «<strong>{{ query }}</strong>»: 
+            <span class="badge bg-secondary">{{ page_obj.paginator.count }}</span> товаров
+        </p>
+    </div>
+
+    <div class="row g-3">
+        {% for product in object_list %}
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="product-card">
+                <a href="{% url 'catalog:product' product.slug %}">
+                    <div class="product-card-img">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                        <div class="product-placeholder">{{ product.name|first }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="product-card-body">
+                        <h6 class="product-card-title">{{ product.name }}</h6>
+                        <span class="text-muted small">{{ product.category.name }}</span>
+                        {% if product.price %}
+                        <div class="product-card-price mt-1">{{ product.price|floatformat:0 }} ₽/{{ product.unit }}</div>
+                        {% endif %}
+                    </div>
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <div class="empty-state">
+                <div class="empty-icon">🔍</div>
+                <h5>Ничего не найдено</h5>
+                <p class="text-muted">Попробуйте изменить запрос или посмотрите товары в категориях</p>
+                <a href="{% url 'catalog:index' %}" class="btn btn-accent">На главную</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Пагинация -->
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="mt-4" aria-label="Навигация по страницам">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?q={{ query }}&page={{ page_obj.previous_page_number }}" aria-label="Предыдущая">
+                    <span aria-hidden="true">‹</span>
+                </a>
+            </li>
+            {% endif %}
+            {% for num in page_obj.paginator.page_range %}
+            <li class="page-item {% if num == page_obj.number %}active{% endif %}">
+                <a class="page-link" href="?q={{ query }}&page={{ num }}">{{ num }}</a>
+            </li>
+            {% endfor %}
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?q={{ query }}&page={{ page_obj.next_page_number }}" aria-label="Следующая">
+                    <span aria-hidden="true">›</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <div class="search-prompt text-center py-5">
+        <div class="empty-icon">🔍</div>
+        <h5>Что будем искать?</h5>
+        <p class="text-muted">Введите название товара, категории или артикул</p>
+        <div class="popular-searches mt-4">
+            <span class="text-muted small">Часто ищут:</span>
+            <div class="d-flex gap-2 flex-wrap justify-content-center mt-2">
+                <a href="{% url 'catalog:search' %}?q=арматура" class="badge bg-light text-dark text-decoration-none p-2">арматура</a>
+                <a href="{% url 'catalog:search' %}?q=труба" class="badge bg-light text-dark text-decoration-none p-2">труба</a>
+                <a href="{% url 'catalog:search' %}?q=лист" class="badge bg-light text-dark text-decoration-none p-2">лист</a>
+                <a href="{% url 'catalog:search' %}?q=гранит" class="badge bg-light text-dark text-decoration-none p-2">гранит</a>
+                <a href="{% url 'catalog:search' %}?q=плитка" class="badge bg-light text-dark text-decoration-none p-2">плитка</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Доставка и оплата — ВекторУрал{% endblock %}
+{% block meta_desc %}Условия доставки и оплаты продукции компании ВекторУрал. Самовывоз из Екатеринбурга, доставка по России.{% endblock %}
+
+{% block content %}
+<section class="page-hero-sm">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'catalog:index' %}">Главная</a></li>
+                <li class="breadcrumb-item active">Доставка и оплата</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Доставка и оплата</h1>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <!-- Доставка -->
+            <div class="delivery-section mb-5">
+                <h2 class="h4 fw-bold mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    Доставка
+                </h2>
+
+                <div class="delivery-card mb-4">
+                    <div class="delivery-card-header">
+                        <span class="delivery-badge bg-primary">🚚</span>
+                        <h5 class="mb-0">Доставка по Екатеринбургу</h5>
+                    </div>
+                    <div class="delivery-card-body">
+                        <p>Осуществляем доставку по Екатеринбургу собственным транспортом. Стоимость доставки рассчитывается индивидуально в зависимости от объёма заказа и удалённости.</p>
+                        <ul class="delivery-details">
+                            <li><strong>Срок доставки:</strong> 1–2 рабочих дня</li>
+                            <li><strong>Минимальная партия:</strong> от 5 000 ₽</li>
+                            <li><strong>Разгрузка:</strong> при необходимости предоставляется манипулятор</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="delivery-card mb-4">
+                    <div class="delivery-card-header">
+                        <span class="delivery-badge bg-success">📦</span>
+                        <h5 class="mb-0">Доставка по России</h5>
+                    </div>
+                    <div class="delivery-card-body">
+                        <p>Отправляем заказы транспортными компаниями (Деловые Линии, ПЭК, КИТ, ЖелДорЭкспедиция и др.) во все регионы РФ.</p>
+                        <ul class="delivery-details">
+                            <li><strong>Срок доставки:</strong> от 3 до 14 дней в зависимости от региона</li>
+                            <li><strong>Отправка:</strong> в течение 1–2 рабочих дней после оплаты</li>
+                            <li><strong>Отслеживание:</strong> предоставляем трек-номер для отслеживания груза</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="delivery-card mb-4">
+                    <div class="delivery-card-header">
+                        <span class="delivery-badge bg-secondary">📍</span>
+                        <h5 class="mb-0">Самовывоз</h5>
+                    </div>
+                    <div class="delivery-card-body">
+                        <p>Вы можете самостоятельно забрать товар со склада в Екатеринбурге. Адрес и время работы уточняйте по телефону.</p>
+                        <ul class="delivery-details">
+                            <li><strong>Адрес:</strong> г. Екатеринбург</li>
+                            <li><strong>Режим работы:</strong> пн–пт с 9:00 до 18:00</li>
+                            <li><strong>Забор груза:</strong> после подтверждения заказа менеджером</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Оплата -->
+            <div class="payment-section">
+                <h2 class="h4 fw-bold mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                    Оплата
+                </h2>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="payment-card">
+                            <div class="payment-icon">💳</div>
+                            <h5>Безналичный расчёт</h5>
+                            <p class="small text-muted">Оплата по счёту для юридических лиц и ИП. НДС включён.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="payment-card">
+                            <div class="payment-icon">🏦</div>
+                            <h5>Банковский перевод</h5>
+                            <p class="small text-muted">Перевод на расчётный счёт компании через любой банк.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="payment-card">
+                            <div class="payment-icon">💵</div>
+                            <h5>Наличные</h5>
+                            <p class="small text-muted">Оплата наличными при самовывозе со склада.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="payment-card">
+                            <div class="payment-icon">📄</div>
+                            <h5>Нал/безнал для физлиц</h5>
+                            <p class="small text-muted">Возможна оплата картой через терминал на складе.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Боковая панель -->
+        <div class="col-lg-4">
+            <div class="delivery-sidebar">
+                <div class="about-card mb-4">
+                    <h5>Остались вопросы?</h5>
+                    <p class="small text-muted">Наши менеджеры помогут рассчитать стоимость доставки и подберут удобный способ оплаты.</p>
+                    <a href="{% url 'pages:contacts' %}" class="btn btn-accent w-100">Связаться с нами</a>
+                </div>
+                <div class="about-card">
+                    <h5>Юридическим лицам</h5>
+                    <p class="small text-muted">Работаем с организациями по договору. Предоставляем полный пакет закрывающих документов.</p>
+                    <a href="{% url 'users:register_company' %}" class="btn btn-outline-dark w-100">Зарегистрироваться как юрлицо</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

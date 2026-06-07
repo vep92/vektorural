@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="300" height="80">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff6b35;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e85d2c;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="mountainGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" style="stop-color:#1a2332;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2c3e50;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Стрелка-вектор (основной элемент) -->
+  <polygon points="35,8 65,72 50,72 45,55 25,55 20,72 5,72" fill="url(#logoGrad)" />
+  <polygon points="35,8 25,55 45,55 35,8" fill="#e85d2c" />
+  
+  <!-- Горы (второй элемент) -->
+  <polygon points="60,72 80,35 95,50 110,25 130,72" fill="url(#mountainGrad)" opacity="0.8" />
+  
+  <!-- Текст -->
+  <text x="145" y="40" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="28" fill="#1a2332">ВЕКТОР</text>
+  <text x="145" y="65" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#ff6b35" letter-spacing="4">УРАЛ</text>
+  <line x1="145" y1="48" x2="295" y2="48" stroke="#1a2332" stroke-width="1.5" opacity="0.2" />
+  <text x="145" y="78" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="7" fill="#888" letter-spacing="2">МЕТАЛЛОПРОКАТ · СТРОЙМАТЕРИАЛЫ · ГРАНИТ</text>
+</svg>

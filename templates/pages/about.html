@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}О компании — ВекторУрал{% endblock %}
+{% block meta_desc %}ВекторУрал — надёжный поставщик металлопроката, строительных материалов, гранита и плитки в Екатеринбурге и по всей России.{% endblock %}
+
+{% block content %}
+<section class="page-hero-sm">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'catalog:index' %}">Главная</a></li>
+                <li class="breadcrumb-item active">О компании</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">О компании «ВекторУрал»</h1>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <div class="about-content">
+                <h2 class="h4 fw-bold mb-3">Кто мы</h2>
+                <p>Компания «ВекторУрал» — ваш надёжный партнёр в сфере поставок металлопроката, строительных материалов, гранита и плитки. Мы работаем на рынке Екатеринбурга и всей России, предлагая качественную продукцию от ведущих производителей.</p>
+                
+                <h2 class="h4 fw-bold mt-4 mb-3">Наши ценности</h2>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="value-card">
+                            <div class="value-icon">🏭</div>
+                            <h5>Прямые поставки</h5>
+                            <p class="small text-muted">Работаем напрямую с производителями, исключая посредников. Это гарантирует лучшие цены и подлинное качество.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="value-card">
+                            <div class="value-icon">📋</div>
+                            <h5>Индивидуальный подход</h5>
+                            <p class="small text-muted">Учитываем потребности каждого клиента — от небольших закупок до крупных промышленных партий.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="value-card">
+                            <div class="value-icon">🚚</div>
+                            <h5>Оперативная доставка</h5>
+                            <p class="small text-muted">Собственная логистика позволяет доставлять заказы точно в срок по Екатеринбургу и регионам РФ.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="value-card">
+                            <div class="value-icon">✅</div>
+                            <h5>Контроль качества</h5>
+                            <p class="small text-muted">Вся продукция проходит строгий контроль и имеет необходимые сертификаты соответствия.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="h4 fw-bold mb-3">Наша продукция</h2>
+                <p>В ассортименте «ВекторУрал» представлены:</p>
+                <ul class="about-list">
+                    <li><strong>Металлопрокат</strong> — арматура, швеллер, балка, труба, лист, уголок и другие виды проката</li>
+                    <li><strong>Строительные материалы</strong> — сыпучие материалы, смеси, утеплители</li>
+                    <li><strong>Гранит и плитка</strong> — натуральный камень, гранитная плитка, брусчатка</li>
+                </ul>
+
+                <h2 class="h4 fw-bold mt-4 mb-3">Почему выбирают нас</h2>
+                <p>За годы работы мы заслужили доверие сотен клиентов — от частных застройщиков до крупных строительных организаций. Мы ценим репутацию и делаем всё, чтобы каждый заказ был выполнен качественно и в срок.</p>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="about-sidebar">
+                <div class="about-card mb-4">
+                    <h5>Реквизиты</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><strong>ООО «ВекторУрал»</strong></li>
+                        <li class="mb-2">ИНН: 0000000000</li>
+                        <li class="mb-2">ОГРН: 0000000000000</li>
+                        <li class="mb-2">Юридический адрес: г. Екатеринбург</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <h5>Контакты</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2">📞 +7 (000) 000-00-00</li>
+                        <li class="mb-2">✉️ info@векторурал.рф</li>
+                        <li class="mb-2">📍 г. Екатеринбург</li>
+                    </ul>
+                    <a href="{% url 'pages:contacts' %}" class="btn btn-accent btn-sm w-100 mt-2">Связаться с нами</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
